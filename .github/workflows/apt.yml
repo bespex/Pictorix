@@ -1,0 +1,27 @@
+name: APT repository
+
+# Publishing the draft of a release makes its .deb visible; ask bespex/apt for a run at once, as the
+# other apps do from their release workflow (this one cannot: the release is a draft then, which
+# the APT repository ignores). Needs the secret APT_DISPATCH_TOKEN (fine-grained token for
+# bespex/apt, Actions: read and write); without it, or when it is rejected, the schedule of
+# bespex/apt picks the release up later.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Update the APT repository
+        env:
+          GH_TOKEN: ${{ secrets.APT_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No APT_DISPATCH_TOKEN: the APT repository's schedule picks the release up later."
+            exit 0
+          fi
+          gh workflow run publish.yml -R bespex/apt ||
+            echo "::warning::APT_DISPATCH_TOKEN was rejected (expired or revoked): renew the organisation secret. bespex/apt picks the release up on its schedule."
