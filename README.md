@@ -98,12 +98,15 @@ src-tauri/src/      Rust backend
 ### Releasing
 
 1. Set the new version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.
-2. Commit, then tag and push: `git tag v2.1.0 && git push origin v2.1.0`.
-3. [`release.yml`](.github/workflows/release.yml) tests, builds the `.deb`, the AppImage and the Windows installer and
-   attaches them to a **draft** release together with `latest.json`. It needs the repository secret
-   `TAURI_SIGNING_PRIVATE_KEY`, the be spex updater key (see `plugins.updater.pubkey`).
-4. Write the release notes and publish the draft. From then on the AppImage and Windows installations offer the update,
-   and the [be spex APT repository](https://github.com/bespex/packages) picks up the `.deb` within half an hour.
+2. Write what is new into `release-notes/<version>.md`: it becomes the text of the release.
+3. Commit, then tag and push: `git tag v2.1.0 && git push origin v2.1.0`.
+4. [`release.yml`](.github/workflows/release.yml) tests, builds the `.deb`, the AppImage and the Windows installer and
+   **publishes** them together with `latest.json`. From then on the AppImage and Windows installations offer the update, and
+   the [be spex APT repository](https://github.com/bespex/apt) has the `.deb` a few minutes later.
+
+Started by hand (Actions → Release → Run workflow) it does everything except publishing. The steps are
+[shared by all be spex apps](https://github.com/bespex/.github), and so is the check that runs on every push (`check.yml`).
+The release needs the repository secret `TAURI_SIGNING_PRIVATE_KEY`, the be spex updater key (see `plugins.updater.pubkey`).
 
 ## License
 
