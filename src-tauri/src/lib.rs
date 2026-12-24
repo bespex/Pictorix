@@ -199,7 +199,7 @@ mod tests {
         assert_eq!(
             args(&["Pictures/Birds", "--mode=Order", "--lang", "de"]),
             LaunchArgs {
-                directory: Some("/home/me/Pictures/Birds".into()),
+                directory: Some(Path::new("/home/me").join("Pictures/Birds").to_string_lossy().into_owned()),
                 mode: Some("order".into()),
                 lang: Some("de".into()),
             }
